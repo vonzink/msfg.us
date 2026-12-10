@@ -46,7 +46,6 @@ export default async function CalculatorsPage() {
                 >
                   <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-green-700">{c.label}</span>
                   <span className="text-[22px] font-extrabold leading-tight tracking-[-0.02em]">{c.question}</span>
-                  <span className="text-[15px] text-muted">{c.description}</span>
                 </Link>
               </li>
             ))}
