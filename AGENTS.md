@@ -4,6 +4,16 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+# Deployment status (READ FIRST)
+
+- **This repo is not the live msfg.us site.** msfg.us, www.msfg.us and staging.msfg.us run from the
+  `msfg-website` repo (`/Users/zacharyzink/MSFG/msfg-website`) on host `34.234.116.146`. Make msfg.us changes there.
+- **This codebase serves compasshl.us**, a separate live site: PM2 app `compass-web` on host `52.203.186.217`
+  (port 3009, `TENANT_SLUG=compass`). The PM2 app `msfg-web` on that host is inactive for msfg.us.
+- **Database:** `msfg_web` on RDS `msfg-webhook-postgres-public`. Its `tenants` row `tenant_msfg` has slug
+  `compass` and is used by compasshl.us. Do not change or rename it.
+- `deploy.sh` targets `52.203.186.217`. Treat any deploy from this repo as a compasshl.us deploy and ask the owner first.
+
 # Platform direction — multi-tenant (READ FIRST)
 
 This codebase is becoming a **multi-tenant platform** for many mortgage companies (hybrid: shared multi-tenant *and* dedicated single-tenant deployments from one codebase). **MSFG is tenant #1.** Full design: `docs/superpowers/specs/2026-06-04-multi-tenant-platform-design.md`. Build it foundation-first; MSFG stays live throughout.
